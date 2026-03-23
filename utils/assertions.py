@@ -1,0 +1,2 @@
+def assert_by_value(actual_value, expected_value, component_name, value_name):
+    assert actual_value == expected_value, f"{component_name}: {value_name} mismatch. Expected '{expected_value}', got '{actual_value}'."

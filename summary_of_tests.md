@@ -14,6 +14,7 @@
 
 - Workspace:
     - `Interaction Information` and `Account History` were accessed via the tab buttons to ensure that both were functional.
+    - Tabs were switched multiple times along side agent status changes.
     - The badges (element counts) for `Recent Transactions` and `Account History` were verified.
     - `Recent Transactions` and `Account History` were occasionally paginated. `Previous` and `Next` buttons would appear, along with a page counter (this occurs when the list exceeds 10 and 5 elements, respectively).
     - In such a case, the content of each page was verified, first by iterating forward using the `Next` button, then by iterating backward using the `Previous` button. During this process, the page count was verfied as well. 

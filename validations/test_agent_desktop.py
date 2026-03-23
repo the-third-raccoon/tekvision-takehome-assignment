@@ -67,6 +67,47 @@ def test_initial_chat_size(webdriver, subtests):
                 customer_profile=customer_profile
             )
 
+def test_switch_tabs(webdriver, subtests):
+    customer_account_number = '10001'
+    interaction_information = create_interaction_information(customer_account_number=customer_account_number)
+    transcript = create_transcript()
+    testrun_data = create_testrun(interaction_information, transcript)
+    
+    webdriver.get(f"https://takehome-desktop.d.tekvisionflow.com/desktop/{testrun_data['runId']}")
+    customer_profile = fetch_customer_profile(customer_account_number)
+
+    agent_desktop_page = AgentDesktopPage(UIInteraction(webdriver))
+    agent_desktop_page = AgentDesktopPage(UIInteraction(webdriver))
+    agent_desktop_page.top_bar.set_agent_status(AgentStatus.READY.value)
+    agent_desktop_page.chat_panel.accept_chat_invite_button.click()
+    
+    for from_agent_status in AgentStatus:
+        for to_agent_status in AgentStatus:
+            with subtests.test(msg=f'Tab switch status transition: {from_agent_status.value} -> {to_agent_status.value}'):
+                agent_desktop_page.top_bar.set_agent_status(from_agent_status.value)
+                agent_desktop_page.top_bar.set_agent_status(to_agent_status.value)
+                for i in range(3):
+                    # Switch to customer profile
+                    agent_desktop_page.workspace.customer_profile_button.click()
+                    agent_desktop_page.validate(
+                        is_chat_accepted=True,
+                        agent_status=to_agent_status.value,
+                        workspace_tab=WorkspaceTab.CUSTOMER_PROFILE,
+                        interaction_information=interaction_information,
+                        transcript=transcript,
+                        customer_profile=customer_profile
+                    )
+                    # Switch to interaction information
+                    agent_desktop_page.workspace.interaction_information_button.click()
+                    agent_desktop_page.validate(
+                        is_chat_accepted=True,
+                        agent_status=to_agent_status.value,
+                        workspace_tab=WorkspaceTab.INTERACTION_INFORMATION,
+                        interaction_information=interaction_information,
+                        transcript=transcript,
+                        customer_profile=customer_profile
+                    )
+
 def test_authenticated_profiles(webdriver, subtests):
     interaction_information = create_interaction_information()
     transcript = create_transcript()
